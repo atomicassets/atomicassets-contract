@@ -20,6 +20,11 @@ build-test-consumer:
 patch-abi:
 	python3 scripts/patch-abi.py build/atomicassets.abi
 
+# Write the binary ABI that setabi stores, so a release publishes the hash the
+# chain reports. Needs the node dependencies (yarn install).
+pack-abi:
+	node scripts/pack-abi.js build/atomicassets.abi
+
 # Build the distributable artifacts (wasm + legacy-compatible abi) for release /
 # `cleos set contract`. Do NOT use for running tests, use `make build`.
 # Sequence build -> patch-abi via sub-makes so `make -j release` cannot start
@@ -27,12 +32,13 @@ patch-abi:
 release:
 	$(MAKE) build
 	$(MAKE) patch-abi
+	$(MAKE) pack-abi
 
 export-memory:
 	wasm2wat build/atomicassets.wasm | sed -e 's|(memory |(memory (export "memory") |' > atomicassets.wat
 	wat2wasm -o build/atomicassets.wasm atomicassets.wat
 	rm atomicassets.wat
 
-.PHONY: build build-test-consumer patch-abi release export-memory clean
+.PHONY: build build-test-consumer patch-abi pack-abi release export-memory clean
 clean:
 	-rm -rf build

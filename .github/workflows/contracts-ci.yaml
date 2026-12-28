@@ -82,3 +82,11 @@ jobs:
       - name: Run VeRT test suite
         if: steps.harness.outputs.present == 'true'
         run: npx jest --ci
+
+      # A release publishes the binary ABI next to the JSON. Patch and pack the
+      # build here so a broken step fails before a release needs it.
+      - name: Pack the ABI
+        if: steps.harness.outputs.present == 'true'
+        run: |
+          python3 scripts/patch-abi.py build/atomicassets.abi
+          node scripts/pack-abi.js build/atomicassets.abi
