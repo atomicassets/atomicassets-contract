@@ -57,7 +57,9 @@ $ make build
 ## Releases
 
 Tagged versions are published as GitHub Releases with the `atomicassets.wasm`,
-`atomicassets.abi` and `SHA256SUMS` assets attached.
+`atomicassets.abi` and `SHA256SUMS` assets attached. Releases
+after v2.0.0 also carry `atomicassets.abi.packed`, the ABI bytes that the chain
+stores and hashes.
 [RELEASING.md](RELEASING.md) covers how a release is cut and what its notes
 carry, and [CHANGELOG.md](CHANGELOG.md) holds the notes for each version.
 
